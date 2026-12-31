@@ -4,3 +4,7 @@ Testing baseline uses JUnit 4, Compose UI and Espresso, without mocking or scree
 
 ## Phase 1 - Build offline Room ledger and emerald Compose navigation
 Run the finish script to verify tests and APK before publication.
+Phase 1 tested and pushed 9aca63a.
+
+## Phase 2 - Add local accounts recovery and multi-property onboarding
+Run the finish script to verify tests and APK before publication.

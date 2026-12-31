@@ -46,8 +46,10 @@ class MainActivity:ComponentActivity(){
     }
 }
 
+@OptIn(ExperimentalCoroutinesApi::class)
 class WattModel(app:Application):AndroidViewModel(app){
     val dao=Room.databaseBuilder(app,WattDb::class.java,"watt.db").build().ledger()
+    val recovery=MutableStateFlow<Pair<Account,String>?>(null)
     val session=MutableStateFlow<Account?>(null)
     val selected=MutableStateFlow(0L)
     val sites=session.flatMapLatest { dao.sites(it?.email.orEmpty()) }
@@ -95,25 +97,61 @@ class WattModel(app:Application):AndroidViewModel(app){
 
 val tabs=listOf("Home","Monitoring","Appliances","Assistant","More")
 @Composable fun Workspace(vm:WattModel){
-    val nav=rememberNavController()
-    val route=nav.currentBackStackEntryAsState().value?.destination?.route?:"Home"
-    val icons=listOf(Icons.Default.Home,Icons.Default.DateRange,Icons.Default.List,Icons.Default.Star,Icons.Default.MoreVert)
-    fun open(page:String){nav.navigate(page){launchSingleTop=true; if(page in tabs) popUpTo("Home")}}
-    Scaffold(bottomBar={
-        NavigationBar(containerColor=Color.White){
-            tabs.forEachIndexed{i,t->NavigationBarItem(route==t,{open(t)},
-                icon={Icon(icons[i],null)},label={Text(t,fontSize=10.sp,maxLines=1)})}
+    val user=vm.session.collectAsStateWithLifecycle().value
+    val sites=vm.sites.collectAsStateWithLifecycle().value.filter{it.owner==user?.email}
+    val current=vm.selected.collectAsStateWithLifecycle().value
+    val site=sites.find{it.id==current}?:sites.firstOrNull()
+    val all=vm.entries.collectAsStateWithLifecycle().value.filter{row->sites.any{it.id==row.site}}
+    val rows=all.filter{it.site==site?.id}
+    if(user==null||site==null){
+        Column(Modifier.fillMaxSize().background(Paper).safeDrawingPadding().imePadding().verticalScroll(rememberScrollState()).padding(22.dp),
+            verticalArrangement=Arrangement.spacedBy(12.dp)){
+            if(user==null) Access(vm) else Setup(vm,user){}
         }
-    }){pad->
-        NavHost(nav,"Home",Modifier.padding(pad)){
-            tabs.forEach { page->composable(page){
-                Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
-                    verticalArrangement=Arrangement.spacedBy(12.dp)){
-                    Text("ϟ   WATTMATE AI   /   WORKSPACE",fontSize=12.sp,fontWeight=FontWeight.Black,color=Pine)
-                    Heading(page)
-                    tabs.filter{it!=page}.forEach{ Tile(it,tap={open(it)}) }
-                }
-            }}
+        return
+    }
+    key(site.id){
+        val nav=rememberNavController()
+        val route=nav.currentBackStackEntryAsState().value?.destination?.route?:"Home"
+        val icons=listOf(Icons.Default.Home,Icons.Default.DateRange,Icons.Default.List,Icons.Default.Star,Icons.Default.MoreVert)
+        fun open(page:String){nav.navigate(page){launchSingleTop=true; if(page in tabs) popUpTo("Home")}}
+        val more=listOf("Properties","Add property")
+        Scaffold(bottomBar={
+            NavigationBar(containerColor=Color.White){
+                tabs.forEachIndexed{i,t->NavigationBarItem(route==t,{open(t)},
+                    icon={Icon(icons[i],null)},label={Text(t,fontSize=10.sp,maxLines=1)})}
+            }
+        }){pad->
+            NavHost(nav,"Home",Modifier.padding(pad).imePadding()){
+                (tabs+more).forEach { page->composable(page){
+                    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
+                        verticalArrangement=Arrangement.spacedBy(12.dp)){
+                        Text("ϟ   WATTMATE AI   /   "+(if(site.business)"BUSINESS" else "HOME")+" WORKSPACE",
+                            fontSize=12.sp,fontWeight=FontWeight.Black,color=Pine,modifier=Modifier.clickable{open("Properties")})
+                        if(site.sample) Text("SAMPLE DATA • Demo property",color=Pine,fontWeight=FontWeight.Bold)
+                        if(page !in tabs) TextButton({nav.popBackStack()}){Text("‹ Back")}
+                        when(page){
+                            "Add property"->Setup(vm,user){open("Home")}
+                            "Properties"->{
+                                Heading("Switch property",user.name+" • "+user.email)
+                                sites.forEach{s->Tile(s.title,s.details,if(s.sample)"Demo" else ""){vm.selected.value=s.id;open("Home")}}
+                                Action("Add property"){open("Add property")}
+                            }
+                            "More"->{
+                                Heading("More",site.title)
+                                more.forEach{ Tile(it,tap={open(it)}) }
+                                Action("Sign out"){vm.session.value=null;vm.selected.value=0}
+                            }
+                            else->{
+                                Heading(page,site.title+" • "+site.details)
+                                Tile("Meter",rows.filter{it.kind=="Meter"}.joinToString{it.label})
+                                Tile("Tariff",site.rate.cash()+" / kWh")
+                                Tile("Manage properties",tap={open("Properties")})
+                            }
+                        }
+                    }
+                }}
+            }
         }
     }
 }
