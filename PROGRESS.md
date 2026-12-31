@@ -16,3 +16,7 @@ Previous phase tested and pushed 2b53696
 
 ## Phase 4 - Read image and PDF bills locally with editable meter review
 Run the finish script to verify tests and APK before publication.
+Previous phase tested and pushed 5b6a921
+
+## Phase 5 - Rank appliances and compare periodic usage by day and location
+Run the finish script to verify tests and APK before publication.

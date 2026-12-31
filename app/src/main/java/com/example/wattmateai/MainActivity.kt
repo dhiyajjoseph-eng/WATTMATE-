@@ -132,6 +132,8 @@ val tabs=listOf("Home","Monitoring","Appliances","Assistant","More")
                         if(page !in tabs) TextButton({nav.popBackStack()}){Text("‹ Back")}
                         val a=Summary(site,rows)
                         when(page){
+                            "Monitoring"->Monitoring(a,sites,all,::open)
+                            "Appliances"->Equipment(vm,a)
                             "Bill","Usage","Meters","History"->Bills(vm,a,page)
                             "Home"->Dashboard(a,::open)
                             "Add property"->Setup(vm,user){open("Home")}
