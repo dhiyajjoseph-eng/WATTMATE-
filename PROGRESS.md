@@ -8,3 +8,7 @@ Phase 1 tested and pushed 9aca63a.
 
 ## Phase 2 - Add local accounts recovery and multi-property onboarding
 Run the finish script to verify tests and APK before publication.
+Previous phase tested and pushed 853ef5a
+
+## Phase 3 - Show actual usage cost pace and explain energy health
+Run the finish script to verify tests and APK before publication.

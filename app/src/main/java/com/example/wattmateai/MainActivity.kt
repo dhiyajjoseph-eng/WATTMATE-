@@ -130,7 +130,9 @@ val tabs=listOf("Home","Monitoring","Appliances","Assistant","More")
                             fontSize=12.sp,fontWeight=FontWeight.Black,color=Pine,modifier=Modifier.clickable{open("Properties")})
                         if(site.sample) Text("SAMPLE DATA • Demo property",color=Pine,fontWeight=FontWeight.Bold)
                         if(page !in tabs) TextButton({nav.popBackStack()}){Text("‹ Back")}
+                        val a=Summary(site,rows)
                         when(page){
+                            "Home"->Dashboard(a,::open)
                             "Add property"->Setup(vm,user){open("Home")}
                             "Properties"->{
                                 Heading("Switch property",user.name+" • "+user.email)
