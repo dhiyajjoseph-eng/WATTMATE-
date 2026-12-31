@@ -111,11 +111,12 @@ val tabs=listOf("Home","Monitoring","Appliances","Assistant","More")
         return
     }
     key(site.id){
+        AlertRecorder(vm,Summary(site,rows))
         val nav=rememberNavController()
         val route=nav.currentBackStackEntryAsState().value?.destination?.route?:"Home"
         val icons=listOf(Icons.Default.Home,Icons.Default.DateRange,Icons.Default.List,Icons.Default.Star,Icons.Default.MoreVert)
         fun open(page:String){nav.navigate(page){launchSingleTop=true; if(page in tabs) popUpTo("Home")}}
-        val more=listOf("Budget","What-if","Prediction","Analytics","Bill","Usage","Meters","History","Properties","Add property")
+        val more=listOf("Notifications","Reports","Budget","What-if","Prediction","Analytics","Bill","Usage","Meters","History","Properties","Add property")
         Scaffold(bottomBar={
             NavigationBar(containerColor=Color.White){
                 tabs.forEachIndexed{i,t->NavigationBarItem(route==t,{open(t)},
@@ -132,6 +133,8 @@ val tabs=listOf("Home","Monitoring","Appliances","Assistant","More")
                         if(page !in tabs) TextButton({nav.popBackStack()}){Text("‹ Back")}
                         val a=Summary(site,rows)
                         when(page){
+                            "Notifications"->Alerts(vm,a,::open)
+                            "Reports"->Reports(a)
                             "Assistant"->Assistant(a,::open)
                             "Budget"->Budget(vm,a)
                             "What-if"->Simulator(a,::open)

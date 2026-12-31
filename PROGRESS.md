@@ -36,3 +36,7 @@ Previous phase tested and pushed 7e66bf8
 
 ## Phase 9 - Answer offline usage questions and personalize saving plans
 Run the finish script to verify tests and APK before publication.
+Previous phase tested and pushed 826c9ae
+
+## Phase 10 - Record alerts export monthly PDF reports and show carbon and achievements
+Run the finish script to verify tests and APK before publication.

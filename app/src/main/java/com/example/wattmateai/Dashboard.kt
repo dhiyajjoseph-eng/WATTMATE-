@@ -36,6 +36,7 @@ import java.time.*
     Tile("What’s driving your bill?",a.reason)
     Tile("Today’s energy insight",if(a.cost>s.budget)"Over budget by "+(a.cost-s.budget).cash() else "Cutting 1 kWh daily could save "+(s.rate*a.left).cash()+" this cycle."){go("Appliances")}
     Tile("Saving plan",a.advice()){go("Assistant")}
+    if(a.warnings().isNotEmpty())Tile("Important alerts",a.warnings().first()){go("Notifications")}
     Action("Upload bill"){go("Bill")}
     Action("Add reading"){go("Usage")}
 }
