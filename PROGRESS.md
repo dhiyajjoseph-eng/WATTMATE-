@@ -32,3 +32,7 @@ Previous phase tested and pushed e033f99
 
 ## Phase 8 - Plan monthly budgets and compare equipment schedules
 Run the finish script to verify tests and APK before publication.
+Previous phase tested and pushed 7e66bf8
+
+## Phase 9 - Answer offline usage questions and personalize saving plans
+Run the finish script to verify tests and APK before publication.

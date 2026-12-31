@@ -102,25 +102,27 @@ fun matches(secret:String,stored:String)=MessageDigest.isEqual(
         FilterChip(business==(i==1),{business=i==1},{Text(t)})
     }}
     val title=field(if(business)"Branch name" else "Home name")
+    val location=field("Location")
+    val meter=field("Meter ID","Main").trim()
     val info=field(if(business)"Business type and operating hours" else "Household size and home type")
     val rate=field("Illustrative rate ₹/kWh • editable",if(business)"9" else "7").toDoubleOrNull()
     var demo by remember{mutableStateOf(false)}
     Row(verticalAlignment=Alignment.CenterVertically){Checkbox(demo,{demo=it});Text("Use sample data for this property")}
     val scope=rememberCoroutineScope()
     var busy by remember{mutableStateOf(false)}
-    Action("Open dashboard",!busy&&title.isNotBlank()&&info.isNotBlank()&&rate!=null&&rate>0&&rate.isFinite()){
+    Action("Open dashboard",!busy&&meter.isNotBlank()&&title.isNotBlank()&&info.isNotBlank()&&rate!=null&&rate>0&&rate.isFinite()){
         busy=true
         scope.launch {
-            val id=vm.dao.create(Site(owner=user.email,title=title,business=business,details=info,rate=rate!!,sample=demo))
-            vm.dao.add(Entry(site=id,kind="Meter",date=LocalDate.now().toString(),label="Main"))
+            val id=vm.dao.create(Site(owner=user.email,title=title,business=business,details=listOf(location,info).filter{it.isNotBlank()}.joinToString(", "),rate=rate!!,sample=demo))
+            vm.dao.add(Entry(site=id,kind="Meter",date=LocalDate.now().toString(),label=meter))
             if(demo){
                 val now=LocalDate.now()
                 for(i in 1..14){
                     val units=(200+i%4*24.0)*(if(business)5 else 1)
-                    vm.dao.add(Entry(site=id,kind="Bill",date=YearMonth.now().minusMonths(i.toLong()).atDay(1).toString(),label="Sample",units=units,cost=units*rate!!,meter="Main"))
+                    vm.dao.add(Entry(site=id,kind="Bill",date=YearMonth.now().minusMonths(i.toLong()).atDay(1).toString(),label="Sample",units=units,cost=units*rate!!,meter=meter))
                 }
                 for(i in 1..now.dayOfMonth){
-                    vm.dao.add(Entry(site=id,kind="Usage",date=now.withDayOfMonth(i).toString(),label="Evening",units=(if(i==now.dayOfMonth)16.0 else 8.0+i%3)*(if(business)5 else 1),meter="Main"))
+                    vm.dao.add(Entry(site=id,kind="Usage",date=now.withDayOfMonth(i).toString(),label="Evening",units=(if(i==now.dayOfMonth)16.0 else 8.0+i%3)*(if(business)5 else 1),meter=meter))
                 }
             }
             vm.selected.value=id;done()

@@ -132,6 +132,7 @@ val tabs=listOf("Home","Monitoring","Appliances","Assistant","More")
                         if(page !in tabs) TextButton({nav.popBackStack()}){Text("‹ Back")}
                         val a=Summary(site,rows)
                         when(page){
+                            "Assistant"->Assistant(a,::open)
                             "Budget"->Budget(vm,a)
                             "What-if"->Simulator(a,::open)
                             "Prediction"->Prediction(vm,a)
