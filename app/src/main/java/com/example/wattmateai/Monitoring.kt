@@ -77,5 +77,6 @@ fun Summary.daily()=rows.filter{it.kind=="Usage"}.groupBy{it.date}.mapValues{it.
     }
     Text("Locations • "+m)
     sites.forEach{s->Tile(s.title,if(s.sample)"Sample" else "Actual",all.filter{it.site==s.id}.month(m).actual().units().fmt()+" kWh")}
+    Action("Usage patterns"){go("Analytics")}
     Action("Add reading"){go("Usage")}
 }
