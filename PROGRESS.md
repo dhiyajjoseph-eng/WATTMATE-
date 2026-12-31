@@ -12,3 +12,7 @@ Previous phase tested and pushed 853ef5a
 
 ## Phase 3 - Show actual usage cost pace and explain energy health
 Run the finish script to verify tests and APK before publication.
+Previous phase tested and pushed 2b53696
+
+## Phase 4 - Read image and PDF bills locally with editable meter review
+Run the finish script to verify tests and APK before publication.

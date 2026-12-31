@@ -32,4 +32,6 @@ import java.time.*
     Tile("Daily allowance","Budget "+s.budget.cash(),((s.budget-a.cost).coerceAtLeast(0.0)/(a.left+1)).cash())
     Tile("What’s driving your bill?",a.reason)
     Tile("Today’s energy insight",if(a.cost>s.budget)"Over budget by "+(a.cost-s.budget).cash() else "Cutting 1 kWh daily could save "+(s.rate*a.left).cash()+" this cycle."){go("Appliances")}
+    Action("Upload bill"){go("Bill")}
+    Action("Add reading"){go("Usage")}
 }
