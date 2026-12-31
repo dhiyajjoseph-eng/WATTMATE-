@@ -22,7 +22,7 @@ import kotlinx.coroutines.flow.*
 import java.time.*
 
 fun energy(w:Double,h:Double,standby:Double)=(w*h+standby*(24-h))/1000
-@Composable fun Equipment(vm:WattModel,a:Summary){
+@Composable fun Equipment(vm:WattModel,a:Summary,go:(String)->Unit){
     Heading(if(a.s.business)"Equipment" else "Appliances","Estimated from daily schedules • highest usage first")
     val list=a.rows.filter{it.kind=="Device"}.sortedByDescending{it.units}
     val rate=a.s.rate
@@ -37,6 +37,7 @@ fun energy(w:Double,h:Double,standby:Double)=(w*h+standby*(24-h))/1000
             if(h>8)"Review long operating hours." else "Switch off during idle periods.",
             d.units.fmt()+" kWh/day")
     }
+    if(list.isNotEmpty())Action("Compare schedules"){go("What-if")}
     Heading("Add appliance")
     val type=choices(if(a.s.business)listOf("Office","Cooling","Machines","Lighting","Other") else listOf("Cooling","Kitchen","Lights","Other"))
     val name=field("Name")

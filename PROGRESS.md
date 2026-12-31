@@ -28,3 +28,7 @@ Previous phase tested and pushed 924ca64
 
 ## Phase 7 - Forecast units and charges with trend ranges and saved comparisons
 Run the finish script to verify tests and APK before publication.
+Previous phase tested and pushed e033f99
+
+## Phase 8 - Plan monthly budgets and compare equipment schedules
+Run the finish script to verify tests and APK before publication.

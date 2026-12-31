@@ -32,7 +32,7 @@ import java.time.*
         a.now.reversed().map{it.units})
     Tile("Actual usage",a.total.fmt()+" of "+s.target.fmt()+" kWh",a.status){go("Monitoring")}
     Tile("Energy health score","50 points each for usage and cost. Penalties start at 80% of each monthly limit, reaching 50 at 180%.",if(a.now.isEmpty())"—" else "${a.score} / 100")
-    Tile("Daily allowance","Budget "+s.budget.cash(),((s.budget-a.cost).coerceAtLeast(0.0)/(a.left+1)).cash())
+    Tile("Daily allowance","Budget "+s.budget.cash(),((s.budget-a.cost).coerceAtLeast(0.0)/(a.left+1)).cash()){go("Budget")}
     Tile("What’s driving your bill?",a.reason)
     Tile("Today’s energy insight",if(a.cost>s.budget)"Over budget by "+(a.cost-s.budget).cash() else "Cutting 1 kWh daily could save "+(s.rate*a.left).cash()+" this cycle."){go("Appliances")}
     Action("Upload bill"){go("Bill")}

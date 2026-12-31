@@ -115,7 +115,7 @@ val tabs=listOf("Home","Monitoring","Appliances","Assistant","More")
         val route=nav.currentBackStackEntryAsState().value?.destination?.route?:"Home"
         val icons=listOf(Icons.Default.Home,Icons.Default.DateRange,Icons.Default.List,Icons.Default.Star,Icons.Default.MoreVert)
         fun open(page:String){nav.navigate(page){launchSingleTop=true; if(page in tabs) popUpTo("Home")}}
-        val more=listOf("Prediction","Analytics","Bill","Usage","Meters","History","Properties","Add property")
+        val more=listOf("Budget","What-if","Prediction","Analytics","Bill","Usage","Meters","History","Properties","Add property")
         Scaffold(bottomBar={
             NavigationBar(containerColor=Color.White){
                 tabs.forEachIndexed{i,t->NavigationBarItem(route==t,{open(t)},
@@ -132,10 +132,12 @@ val tabs=listOf("Home","Monitoring","Appliances","Assistant","More")
                         if(page !in tabs) TextButton({nav.popBackStack()}){Text("‹ Back")}
                         val a=Summary(site,rows)
                         when(page){
+                            "Budget"->Budget(vm,a)
+                            "What-if"->Simulator(a,::open)
                             "Prediction"->Prediction(vm,a)
                             "Analytics"->Analytics(a)
                             "Monitoring"->Monitoring(a,sites,all,::open)
-                            "Appliances"->Equipment(vm,a)
+                            "Appliances"->Equipment(vm,a,::open)
                             "Bill","Usage","Meters","History"->Bills(vm,a,page)
                             "Home"->Dashboard(a,::open)
                             "Add property"->Setup(vm,user){open("Home")}
