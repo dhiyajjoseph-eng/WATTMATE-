@@ -24,6 +24,9 @@ import java.time.*
 @Composable fun Dashboard(a:Summary,go:(String)->Unit){
     val s=a.s
     Heading(if(s.business)"Your business energy" else "Your energy today",s.title+" • "+a.m+" • "+a.left+" days left")
+    a.forecast()?.let{p->
+        Tile("Predicted bill",s.price(p.low).cash()+" to "+s.price(p.high).cash(),s.price(p.kwh).cash()){go("Prediction")}
+    }
     Hero(if(a.now.isEmpty())"No readings" else if(a.now.all{it.kind=="Bill"})"Actual bill" else "Estimated charges so far",
         if(a.now.isEmpty())"—" else a.cost.cash(),a.total.fmt()+" kWh recorded • "+s.rate.cash()+"/kWh",
         a.now.reversed().map{it.units})

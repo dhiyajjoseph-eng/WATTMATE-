@@ -24,3 +24,7 @@ Previous phase tested and pushed 5c1729a
 
 ## Phase 6 - Explain usage spikes recurring periods and bill changes
 Run the finish script to verify tests and APK before publication.
+Previous phase tested and pushed 924ca64
+
+## Phase 7 - Forecast units and charges with trend ranges and saved comparisons
+Run the finish script to verify tests and APK before publication.
